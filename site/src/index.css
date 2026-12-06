@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Astro Mechanica's own fonts, served open (CORS *) from their Webflow CDN */
+@font-face { font-family: "TWK Lausanne"; src: url("https://cdn.prod.website-files.com/668ebb99f10b691ef26d2d27/66a2b319e5e9fbe6ebff237b_TWKLausanne-350.otf") format("opentype"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "TWK Lausanne"; src: url("https://cdn.prod.website-files.com/668ebb99f10b691ef26d2d27/66a2b31995d8fe0e16e5962d_TWKLausanne-450.otf") format("opentype"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Suisse Int Mono"; src: url("https://cdn.prod.website-files.com/668ebb99f10b691ef26d2d27/66a2b2e1321d45bd2b9d6080_SuisseIntlMono-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+
+/* tokens from astromecha.co computed styles: #000 ground, #fff ink, #d8d8d8 body, rgba(255,255,255,.1) lines, #8df3f9 accent */
+@theme {
+  --color-bg: #000000;
+  --color-ink: #ffffff;
+  --color-body: #d8d8d8;
+  --color-mu: #8e8e8e;
+  --color-p2: #0b0b0b;
+  --color-ac: #8df3f9;
+  --color-jet: #b48bff;
+  --color-ram: #ff74d4;
+  --font-sans: "TWK Lausanne", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Inter Tight", "TWK Lausanne", sans-serif;
+  --font-mono: "Suisse Int Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+html { background: #000; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); font-weight: 300; color: var(--color-ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--color-ac); color: #000; }
+:focus-visible { outline: 2px solid var(--color-ac); outline-offset: 3px; }
+
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+input[type="range"].fly { -webkit-appearance: none; appearance: none; background: transparent; }
+input[type="range"].fly::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px; border-radius: 999px; background: transparent; cursor: grab; }
+input[type="range"].fly::-moz-range-thumb { width: 44px; height: 44px; border: 0; background: transparent; cursor: grab; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
