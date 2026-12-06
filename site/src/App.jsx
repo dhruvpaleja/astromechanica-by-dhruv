@@ -58,7 +58,7 @@ function Nav() {
   }, []);
   return (
     <motion.header initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${scrolled ? "border-white/10 bg-black/75 backdrop-blur-xl" : "border-transparent"}`}>
+      className={`fixed inset-x-0 top-7 z-50 border-b transition-colors duration-300 ${scrolled ? "border-white/10 bg-black/75 backdrop-blur-xl" : "border-transparent"}`}>
       <div className="mx-auto flex h-16 max-w-[1320px] items-center gap-8 px-5 sm:px-8">
         <a href="#top" aria-label="Astro Mechanica, top"><img src="m/logo.svg" alt="Astro Mechanica" width="180" height="14" className="h-[11px] w-auto sm:h-[13px]" /></a>
         <nav className={`ml-auto hidden items-center gap-7 text-white/60 lg:flex ${MONO}`}>
@@ -408,10 +408,19 @@ function Concept() {
   );
 }
 
+function ConceptStrip() {
+  return (
+    <div className="fixed inset-x-0 top-0 z-[60] flex h-7 items-center justify-center gap-1.5 border-b border-white/10 bg-[#0b0b0c] px-3 text-center text-[12px] leading-none text-white/80" style={{ fontFamily: "system-ui, sans-serif" }}>
+      <span>Concept by <a href="https://dhruvpaleja.vercel.app" className="text-white underline underline-offset-2">Dhruv Paleja</a> &middot; not Astro Mechanica&rsquo;s official site</span>
+    </div>
+  );
+}
+
 export default function App() {
   useSmoothScroll();
   return (
     <>
+      <ConceptStrip />
       <Nav />
       <main>
         <Hero />
